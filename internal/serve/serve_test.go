@@ -15,10 +15,10 @@ import (
 	"time"
 
 	"github.com/coder/websocket"
-	"github.com/daedalus-automaton/hands/internal/loop"
-	"github.com/daedalus-automaton/hands/internal/provider"
-	"github.com/daedalus-automaton/hands/internal/session"
-	"github.com/daedalus-automaton/hands/protocol"
+	"github.com/daedalus-garage/hands/internal/loop"
+	"github.com/daedalus-garage/hands/internal/provider"
+	"github.com/daedalus-garage/hands/internal/session"
+	"github.com/daedalus-garage/hands/protocol"
 )
 
 // The §5.1 transport is exercised end-to-end over its real unix socket

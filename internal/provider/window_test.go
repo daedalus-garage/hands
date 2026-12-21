@@ -10,8 +10,8 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/daedalus-automaton/hands/internal/config"
-	"github.com/daedalus-automaton/hands/protocol"
+	"github.com/daedalus-garage/hands/internal/config"
+	"github.com/daedalus-garage/hands/protocol"
 )
 
 // Window exposes the loop's preflight inputs (§2.4): the context window

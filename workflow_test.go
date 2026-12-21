@@ -554,7 +554,7 @@ func TestDocsPinTheReleaseContract(t *testing.T) {
 		"branch prefix",
 		"label",
 		"release-level",
-		"go install github.com/daedalus-automaton/hands@latest",
+		"go install github.com/daedalus-garage/hands@latest",
 	)
 	d14 := specSection(t, string(spec), "D14 — Finger branching")
 	wantSubstrings(t, "D14", d14, "the default branch", "`pinky/", "`ring/", "`index/")
@@ -564,9 +564,9 @@ func TestDocsPinTheReleaseContract(t *testing.T) {
 		t.Fatalf("read %s: %v", readmePath, err)
 	}
 	wantSubstrings(t, "README install section", string(readme),
-		"go install github.com/daedalus-automaton/hands@latest",
+		"go install github.com/daedalus-garage/hands@latest",
 		// Pinning by exact tag stays documented (the @v tag shape the
 		// pipeline produces).
-		"github.com/daedalus-automaton/hands@v0.1.0",
+		"github.com/daedalus-garage/hands@v0.1.0",
 	)
 }

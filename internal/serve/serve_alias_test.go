@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/daedalus-automaton/hands/protocol"
+	"github.com/daedalus-garage/hands/protocol"
 )
 
 // The serve path resolves Request.Session through the same chokepoint as

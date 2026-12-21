@@ -7,8 +7,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/daedalus-automaton/hands/internal/tools"
-	"github.com/daedalus-automaton/hands/protocol"
+	"github.com/daedalus-garage/hands/internal/tools"
+	"github.com/daedalus-garage/hands/protocol"
 )
 
 // Shared fixtures for the tool-surface tests: every tool is exercised

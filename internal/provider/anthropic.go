@@ -10,7 +10,7 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/daedalus-automaton/hands/protocol"
+	"github.com/daedalus-garage/hands/protocol"
 )
 
 // anthropicWire is the native Messages face (§2.1, D12).

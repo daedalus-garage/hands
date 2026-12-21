@@ -9,8 +9,8 @@ import (
 	"net/http"
 
 	"github.com/coder/websocket"
-	"github.com/daedalus-automaton/hands/internal/serve"
-	"github.com/daedalus-automaton/hands/protocol"
+	"github.com/daedalus-garage/hands/internal/serve"
+	"github.com/daedalus-garage/hands/protocol"
 )
 
 // envelopeVersion is the envelope version this client speaks (R4): the

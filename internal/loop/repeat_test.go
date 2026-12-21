@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/daedalus-automaton/hands/protocol"
+	"github.com/daedalus-garage/hands/protocol"
 )
 
 // The repetition-tail detector (repeat.go) and its single cut at

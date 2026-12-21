@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/daedalus-automaton/hands/internal/session"
+	"github.com/daedalus-garage/hands/internal/session"
 )
 
 // The session token is a hands-maintained UUIDv7 (§2.2, D3): the canonical

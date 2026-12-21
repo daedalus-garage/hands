@@ -13,14 +13,14 @@ import (
 	"strings"
 	"syscall"
 
-	"github.com/daedalus-automaton/hands/internal/config"
-	hctx "github.com/daedalus-automaton/hands/internal/context"
-	"github.com/daedalus-automaton/hands/internal/loop"
-	"github.com/daedalus-automaton/hands/internal/provider"
-	"github.com/daedalus-automaton/hands/internal/session"
-	"github.com/daedalus-automaton/hands/internal/subagents"
-	"github.com/daedalus-automaton/hands/internal/tools"
-	"github.com/daedalus-automaton/hands/protocol"
+	"github.com/daedalus-garage/hands/internal/config"
+	hctx "github.com/daedalus-garage/hands/internal/context"
+	"github.com/daedalus-garage/hands/internal/loop"
+	"github.com/daedalus-garage/hands/internal/provider"
+	"github.com/daedalus-garage/hands/internal/session"
+	"github.com/daedalus-garage/hands/internal/subagents"
+	"github.com/daedalus-garage/hands/internal/tools"
+	"github.com/daedalus-garage/hands/protocol"
 )
 
 // cmdRound runs one round (verb `round`, or `resume <uuid-or-alias>` when

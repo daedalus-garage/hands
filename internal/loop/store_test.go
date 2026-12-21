@@ -7,9 +7,9 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/daedalus-automaton/hands/internal/provider"
-	"github.com/daedalus-automaton/hands/internal/tools"
-	"github.com/daedalus-automaton/hands/protocol"
+	"github.com/daedalus-garage/hands/internal/provider"
+	"github.com/daedalus-garage/hands/internal/tools"
+	"github.com/daedalus-garage/hands/protocol"
 )
 
 // memStore is an in-memory Store: Run persists through the interface, not

@@ -13,7 +13,7 @@ import (
 	"encoding/json"
 	"errors"
 
-	"github.com/daedalus-automaton/hands/protocol"
+	"github.com/daedalus-garage/hands/protocol"
 )
 
 // Tool is one capability offered to the model (§3.2). Def names the tool and

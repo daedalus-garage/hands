@@ -10,8 +10,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/daedalus-automaton/hands/internal/session"
-	"github.com/daedalus-automaton/hands/protocol"
+	"github.com/daedalus-garage/hands/internal/session"
+	"github.com/daedalus-garage/hands/protocol"
 )
 
 // Child sessions (spec 002, Q3): a child round is an ordinary session row

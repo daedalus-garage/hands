@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/daedalus-automaton/hands/protocol"
+	"github.com/daedalus-garage/hands/protocol"
 )
 
 // The Kind constants are the wire vocabulary (D9: the machine mode is the

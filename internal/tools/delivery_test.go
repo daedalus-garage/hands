@@ -6,8 +6,8 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/daedalus-automaton/hands/internal/tools"
-	"github.com/daedalus-automaton/hands/protocol"
+	"github.com/daedalus-garage/hands/internal/tools"
+	"github.com/daedalus-garage/hands/protocol"
 )
 
 // The delivery tool (§2.3, §2.5): one call carrying the round's structured

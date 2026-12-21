@@ -13,7 +13,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/daedalus-automaton/hands/internal/mcp"
+	"github.com/daedalus-garage/hands/internal/mcp"
 )
 
 // The tools-only MCP client (spec 002 §7): tools/list and tools/call over

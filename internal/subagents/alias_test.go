@@ -5,10 +5,10 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/daedalus-automaton/hands/internal/loop"
-	"github.com/daedalus-automaton/hands/internal/session"
-	"github.com/daedalus-automaton/hands/internal/subagents"
-	"github.com/daedalus-automaton/hands/protocol"
+	"github.com/daedalus-garage/hands/internal/loop"
+	"github.com/daedalus-garage/hands/internal/session"
+	"github.com/daedalus-garage/hands/internal/subagents"
+	"github.com/daedalus-garage/hands/protocol"
 )
 
 // Children are anonymous (§2.2, Q3): an alias names a top-level round's

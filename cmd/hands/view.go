@@ -8,7 +8,7 @@ import (
 	"os"
 	"strings"
 
-	"github.com/daedalus-automaton/hands/protocol"
+	"github.com/daedalus-garage/hands/protocol"
 )
 
 // The viewer renders the event stream (D9): json mode writes the exact

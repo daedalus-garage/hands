@@ -20,10 +20,10 @@ import (
 	"strings"
 	"time"
 
-	hctx "github.com/daedalus-automaton/hands/internal/context"
-	"github.com/daedalus-automaton/hands/internal/provider"
-	"github.com/daedalus-automaton/hands/internal/tools"
-	"github.com/daedalus-automaton/hands/protocol"
+	hctx "github.com/daedalus-garage/hands/internal/context"
+	"github.com/daedalus-garage/hands/internal/provider"
+	"github.com/daedalus-garage/hands/internal/tools"
+	"github.com/daedalus-garage/hands/protocol"
 )
 
 // Tuning constants: the loop's policy numbers, declared once.

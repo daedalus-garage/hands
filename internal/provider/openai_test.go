@@ -11,8 +11,8 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/daedalus-automaton/hands/internal/config"
-	"github.com/daedalus-automaton/hands/protocol"
+	"github.com/daedalus-garage/hands/internal/config"
+	"github.com/daedalus-garage/hands/protocol"
 )
 
 // The chat request is the wire's own shape (§4, D12): Bearer credential,
@@ -47,8 +47,8 @@ func TestOpenAIRequestShape(t *testing.T) {
 	if got := r.Header.Get("user-agent"); got != "hands/dev" {
 		t.Errorf("user-agent %q, want hands/dev", got)
 	}
-	if got := r.Header.Get("http-referer"); got != "https://github.com/daedalus-automaton/hands" {
-		t.Errorf("http-referer %q, want https://github.com/daedalus-automaton/hands", got)
+	if got := r.Header.Get("http-referer"); got != "https://github.com/daedalus-garage/hands" {
+		t.Errorf("http-referer %q, want https://github.com/daedalus-garage/hands", got)
 	}
 	if got := r.Header.Get("x-openrouter-title"); got != "hands" {
 		t.Errorf("x-openrouter-title %q, want hands", got)

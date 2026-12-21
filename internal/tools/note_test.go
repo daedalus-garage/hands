@@ -5,7 +5,7 @@ import (
 	"testing"
 	"unicode/utf8"
 
-	"github.com/daedalus-automaton/hands/internal/tools"
+	"github.com/daedalus-garage/hands/internal/tools"
 )
 
 // The notebook (§2.3): a bounded count × length scratchpad. Every successful

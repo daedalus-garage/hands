@@ -8,8 +8,8 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/daedalus-automaton/hands/internal/tools"
-	"github.com/daedalus-automaton/hands/protocol"
+	"github.com/daedalus-garage/hands/internal/tools"
+	"github.com/daedalus-garage/hands/protocol"
 )
 
 // Tool-side behavior (§2.3, §2.5, §2.6): execution, refusal-aware

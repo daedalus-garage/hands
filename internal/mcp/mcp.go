@@ -26,7 +26,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/daedalus-automaton/hands/internal/tools"
+	"github.com/daedalus-garage/hands/internal/tools"
 )
 
 // The client's policy numbers (§7.4): the call timeout is a 30 s default

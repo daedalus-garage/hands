@@ -15,7 +15,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/daedalus-automaton/hands/protocol"
+	"github.com/daedalus-garage/hands/protocol"
 )
 
 // The connection face (§5.1): backpressure policy and liveness layer one.

@@ -30,7 +30,7 @@ linters:
         - (*net/http.Server).Close
         - (*database/sql.DB).Close
         - (*database/sql.Rows).Close
-        - (*github.com/daedalus-automaton/hands/internal/session.Store).Close
+        - (*github.com/daedalus-garage/hands/internal/session.Store).Close
         - (*github.com/coder/websocket.Conn).CloseNow
         - os.Remove
         - fmt.Fprint

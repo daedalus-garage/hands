@@ -17,7 +17,7 @@ import (
 
 	"gopkg.in/yaml.v3"
 
-	"github.com/daedalus-automaton/hands/internal/subagents"
+	"github.com/daedalus-garage/hands/internal/subagents"
 )
 
 // scoutName is the built-in recon agent's name: a user file claiming it

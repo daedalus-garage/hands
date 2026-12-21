@@ -5,8 +5,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/daedalus-automaton/hands/internal/provider"
-	"github.com/daedalus-automaton/hands/protocol"
+	"github.com/daedalus-garage/hands/internal/provider"
+	"github.com/daedalus-garage/hands/protocol"
 )
 
 // The closing delivery window (§2.5, R11): armed at the closing turn's

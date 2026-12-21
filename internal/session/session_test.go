@@ -16,8 +16,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/daedalus-automaton/hands/internal/session"
-	"github.com/daedalus-automaton/hands/protocol"
+	"github.com/daedalus-garage/hands/internal/session"
+	"github.com/daedalus-garage/hands/protocol"
 )
 
 func openStore(t *testing.T) (*session.Store, string) {

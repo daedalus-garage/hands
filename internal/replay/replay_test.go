@@ -9,9 +9,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/daedalus-automaton/hands/internal/replay"
-	"github.com/daedalus-automaton/hands/internal/session"
-	"github.com/daedalus-automaton/hands/protocol"
+	"github.com/daedalus-garage/hands/internal/replay"
+	"github.com/daedalus-garage/hands/internal/session"
+	"github.com/daedalus-garage/hands/protocol"
 )
 
 // The replay surface (hands replay): stored write, edit, mv, and rm calls

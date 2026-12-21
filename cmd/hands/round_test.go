@@ -14,8 +14,8 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/daedalus-automaton/hands/internal/config"
-	"github.com/daedalus-automaton/hands/internal/session"
+	"github.com/daedalus-garage/hands/internal/config"
+	"github.com/daedalus-garage/hands/internal/session"
 )
 
 // capture runs fn with the process's stdout and stderr redirected, so the

@@ -9,8 +9,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/daedalus-automaton/hands/internal/session"
-	"github.com/daedalus-automaton/hands/protocol"
+	"github.com/daedalus-garage/hands/internal/session"
+	"github.com/daedalus-garage/hands/protocol"
 )
 
 // The replay verb (hands replay): one or more session tokens — uuid or

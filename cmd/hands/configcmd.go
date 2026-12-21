@@ -5,7 +5,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/daedalus-automaton/hands/internal/config"
+	"github.com/daedalus-garage/hands/internal/config"
 )
 
 // cmdConfigInit writes the default config.yaml (§4). It never overwrites:

@@ -9,7 +9,7 @@ import (
 	"io"
 	"os"
 
-	"github.com/daedalus-automaton/hands/internal/version"
+	"github.com/daedalus-garage/hands/internal/version"
 )
 
 func main() {
