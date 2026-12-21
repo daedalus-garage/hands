@@ -58,6 +58,11 @@ type Request struct {
 	System   []string     `json:"system,omitempty"` // caller-supplied system additions, before hands' own assembly
 	Delivery DeliverySpec `json:"delivery"`         // the closing tool and the shape of its payload
 	Budget   BudgetSpec   `json:"budget"`           // the round's opt-in token cap
+	// SkipToolCheck opts the round out of the no-tool-call tolerance
+	// (§2.6): the first turn without a tool call ends the round
+	// prose-terminal — failed, class no-delivery; no reminder, no
+	// strikes. Zero value = the tolerance applies unchanged.
+	SkipToolCheck bool `json:"skip_tool_check,omitempty"`
 }
 
 // DeliverySpec names the delivery tool forced at close and carries the JSON

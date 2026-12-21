@@ -81,11 +81,12 @@ func cmdRound(args []string, resume string) error {
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
 	req := protocol.Request{
-		RoundID:  session.NewUUID(),
-		Session:  resume,
-		Worktree: worktree,
-		Prompt:   prompt,
-		Delivery: cliDelivery(),
+		RoundID:       session.NewUUID(),
+		Session:       resume,
+		Worktree:      worktree,
+		Prompt:        prompt,
+		Delivery:      cliDelivery(),
+		SkipToolCheck: overrides.skipToolCheck,
 	}
 	knobs := loop.Knobs{
 		WarnFrac:     cfg.Run.WarnFrac,
@@ -170,7 +171,7 @@ func parseRound(args []string) (prompt, format string, ov roundOverrides, err er
 	fs.StringVar(&ov.enableThinking, "enable-thinking", "", "openai-face qwen thinking toggle: true|false (overrides the config file)")
 	fs.Var(&ov.templateKwargs, "chat-template-kwarg", "vLLM chat_template_kwargs entry k=v; repeatable")
 	fs.Var(&ov.sampler, "sampler", "openai-face sampler knob k=v; repeatable")
-	fs.BoolVar(&ov.skipToolCheck, "skip-tool-check", false, "accepted for the caller contract; the no-tool-call tolerance still applies")
+	fs.BoolVar(&ov.skipToolCheck, "skip-tool-check", false, "end the round on the first turn without a tool call (prose-terminal, class no-delivery) instead of applying the no-tool-call tolerance")
 	fs.BoolVar(&ov.dieWithCaller, "die-with-caller", false, "Linux: end the round when the direct parent process dies (kernel PR_SET_PDEATHSIG)")
 	if err := fs.Parse(args); err != nil {
 		return "", "", ov, err
@@ -205,9 +206,9 @@ type roundOverrides struct {
 	enableThinking  string // "true" | "false" | "" = leave the config value
 	templateKwargs  kwargArgs
 	sampler         kwargArgs
-	// ponytail: parse-only by brief — the flag clears the caller's argv
-	// (resume shares this set) but skipping the no-tool-call tolerance is
-	// not wired; the prose-terminal round task owns the Request/loop path.
+	// skipToolCheck ends the round on the first turn without a tool
+	// call (prose-terminal) instead of applying the no-tool-call
+	// tolerance.
 	skipToolCheck bool
 	// dieWithCaller opts out of the survive-by-default posture: the
 	// kernel's parent-death signal ends the process when the direct

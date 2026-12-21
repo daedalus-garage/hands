@@ -164,6 +164,33 @@ func TestBudgetJSONShape(t *testing.T) {
 	}
 }
 
+// SkipToolCheck's wire name is the pinned envelope contract: the serve
+// start frame's snake_case key — zero value rides as absent (omitempty),
+// set rides as true — and round-trip faithful either way.
+func TestRequestSkipToolCheckJSONShape(t *testing.T) {
+	data, err := json.Marshal(protocol.Request{RoundID: "r1", Prompt: "p"})
+	if err != nil {
+		t.Fatalf("marshal: %v", err)
+	}
+	if strings.Contains(string(data), "skip_tool_check") {
+		t.Errorf("the zero flag must be omitted, got %s", data)
+	}
+	data, err = json.Marshal(protocol.Request{RoundID: "r1", Prompt: "p", SkipToolCheck: true})
+	if err != nil {
+		t.Fatalf("marshal: %v", err)
+	}
+	if !strings.Contains(string(data), `"skip_tool_check":true`) {
+		t.Fatalf("flagged request JSON %s lost the documented skip_tool_check key", data)
+	}
+	var out protocol.Request
+	if err := json.Unmarshal(data, &out); err != nil {
+		t.Fatalf("unmarshal: %v", err)
+	}
+	if !out.SkipToolCheck {
+		t.Errorf("round trip lost the flag: %+v", out)
+	}
+}
+
 func TestRequestSystemOmittedWhenEmpty(t *testing.T) {
 	data, err := json.Marshal(protocol.Request{RoundID: "r1", Prompt: "p"})
 	if err != nil {
