@@ -8,8 +8,8 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/daedalus-automaton/hands/internal/tools"
-	"github.com/daedalus-automaton/hands/protocol"
+	"github.com/daedalus-garage/hands/internal/tools"
+	"github.com/daedalus-garage/hands/protocol"
 )
 
 // Tool-side behavior (§2.3, §2.5, §2.6): execution, refusal-aware
@@ -224,8 +224,15 @@ func (r *runner) reinjectPad() error {
 
 // noToolTurn applies the tolerance (§2.6): the first turn without a tool
 // call earns a reminder; the second consecutive one fails the round
-// declared.
+// declared. A round that set Request.SkipToolCheck skips the tolerance
+// outright — the rule is absolute, so an empty turn (no text, no calls)
+// terminals here too: the strike tolerance's recovery purpose is exactly
+// what the caller opted out of.
 func (r *runner) noToolTurn() (*protocol.Event, error) {
+	if r.skipToolCheck {
+		reason := "prose-terminal: the round ended on a turn without tool calls (skip-tool-check)"
+		return r.fail(protocol.ClassNoDelivery, reason, fmt.Errorf("%s: %w", reason, protocol.ErrTerminal))
+	}
 	r.failRun = 0 // a call-free turn ends any run of failing calls
 	r.noTool++
 	if r.noTool < 2 {

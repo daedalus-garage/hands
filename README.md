@@ -5,20 +5,20 @@
 - Design: [specs/001-bootstrap.md](specs/001-bootstrap.md)
 - Usage: [USAGE.md](USAGE.md)
 
-[![test](https://github.com/daedalus-automaton/hands/actions/workflows/test.yml/badge.svg)](https://github.com/daedalus-automaton/hands/actions/workflows/test.yml)
-[![coverage](coverage.svg)](https://github.com/daedalus-automaton/hands/actions/workflows/test.yml)
-[![release](https://img.shields.io/github/v/release/daedalus-automaton/hands)](https://github.com/daedalus-automaton/hands/releases)
+[![test](https://github.com/daedalus-garage/hands/actions/workflows/test.yml/badge.svg)](https://github.com/daedalus-garage/hands/actions/workflows/test.yml)
+[![coverage](coverage.svg)](https://github.com/daedalus-garage/hands/actions/workflows/test.yml)
+[![release](https://img.shields.io/github/v/release/daedalus-garage/hands)](https://github.com/daedalus-garage/hands/releases)
 
 ## Install
 
 With Go 1.21+ (the toolchain auto-switches to the version `go.mod` asks for):
 
 ```sh
-go install github.com/daedalus-automaton/hands@latest
+go install github.com/daedalus-garage/hands@latest
 ```
 
 Pin an exact release by tag:
 
 ```sh
-go install github.com/daedalus-automaton/hands@v0.1.0
+go install github.com/daedalus-garage/hands@v0.1.0
 ```

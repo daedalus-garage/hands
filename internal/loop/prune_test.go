@@ -4,8 +4,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/daedalus-automaton/hands/internal/provider"
-	"github.com/daedalus-automaton/hands/protocol"
+	"github.com/daedalus-garage/hands/internal/provider"
+	"github.com/daedalus-garage/hands/protocol"
 )
 
 // The request-time projection (§2.4): pruning stubs the oldest intact tool

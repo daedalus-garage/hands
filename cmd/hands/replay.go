@@ -8,8 +8,8 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/daedalus-automaton/hands/internal/replay"
-	"github.com/daedalus-automaton/hands/internal/session"
+	"github.com/daedalus-garage/hands/internal/replay"
+	"github.com/daedalus-garage/hands/internal/session"
 )
 
 // cmdReplay rebuilds files by re-applying stored sessions' write and edit

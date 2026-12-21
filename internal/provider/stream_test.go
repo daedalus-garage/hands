@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/daedalus-automaton/hands/protocol"
+	"github.com/daedalus-garage/hands/protocol"
 )
 
 // collect drains a Stream channel to its close; every Stream contract ends

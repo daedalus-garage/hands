@@ -22,11 +22,11 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/daedalus-automaton/hands/internal/loop"
-	"github.com/daedalus-automaton/hands/internal/provider"
-	"github.com/daedalus-automaton/hands/internal/session"
-	"github.com/daedalus-automaton/hands/internal/tools"
-	"github.com/daedalus-automaton/hands/protocol"
+	"github.com/daedalus-garage/hands/internal/loop"
+	"github.com/daedalus-garage/hands/internal/provider"
+	"github.com/daedalus-garage/hands/internal/session"
+	"github.com/daedalus-garage/hands/internal/tools"
+	"github.com/daedalus-garage/hands/protocol"
 )
 
 // Definition is one registered subagent (§6 step 1): the task tool's name

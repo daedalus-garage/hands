@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/daedalus-automaton/hands/protocol"
+	"github.com/daedalus-garage/hands/protocol"
 )
 
 // The taxonomy is the contract callers decide on (§2.1): 429/5xx retriable,

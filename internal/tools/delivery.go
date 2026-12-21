@@ -8,7 +8,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/daedalus-automaton/hands/protocol"
+	"github.com/daedalus-garage/hands/protocol"
 )
 
 // DeliveryName is the delivery tool's default name; a caller renames it via

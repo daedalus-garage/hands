@@ -10,8 +10,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/daedalus-automaton/hands"
-	"github.com/daedalus-automaton/hands/protocol"
+	"github.com/daedalus-garage/hands"
+	"github.com/daedalus-garage/hands/protocol"
 )
 
 // The embedder face (R1): everything a consumer names comes from the

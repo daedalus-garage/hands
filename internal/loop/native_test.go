@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/daedalus-automaton/hands/internal/provider"
-	"github.com/daedalus-automaton/hands/protocol"
+	"github.com/daedalus-garage/hands/internal/provider"
+	"github.com/daedalus-garage/hands/protocol"
 )
 
 // The turn-end native salvage pass (internal/loop/native.go) is pinned

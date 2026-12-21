@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/daedalus-automaton/hands/protocol"
+	"github.com/daedalus-garage/hands/protocol"
 )
 
 // WireError is a provider-facing failure carrying its class (§2.1).

@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/daedalus-automaton/hands/internal/version"
+	"github.com/daedalus-garage/hands/internal/version"
 )
 
 // Verb dispatch: unknown and incomplete invocations fail with the usage
@@ -92,8 +92,8 @@ func TestParseRound(t *testing.T) {
 		{"compaction NaN refused", []string{"--compact-frac", "NaN", "go"}, "", "", "must be within (0, 1]", roundOverrides{}},
 		{"compaction zero refused", []string{"--compact-frac", "0", "go"}, "", "", "must be within (0, 1]", roundOverrides{}},
 		// The pinned caller contract: the flag must be defined so the
-		// caller's argv parses instead of dying at flag parsing; it rides
-		// into the overrides verbatim for the round task to wire.
+		// caller's argv parses; cmdRound wires the override into
+		// Request.SkipToolCheck, and absence leaves it false.
 		{"skip-tool-check rides as a parsed override", []string{"--skip-tool-check", "go"}, "go", "text", "", roundOverrides{skipToolCheck: true}},
 	}
 	for _, tt := range tests {

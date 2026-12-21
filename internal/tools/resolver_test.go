@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/daedalus-automaton/hands/internal/tools"
+	"github.com/daedalus-garage/hands/internal/tools"
 )
 
 // The path jail (§2.3): every refusal names exactly one kind from the

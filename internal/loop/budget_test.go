@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/daedalus-automaton/hands/protocol"
+	"github.com/daedalus-garage/hands/protocol"
 )
 
 // The budget tracker (§2.5, R11): the request's MaxTokens is the one cap,

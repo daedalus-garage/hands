@@ -14,8 +14,8 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/daedalus-automaton/hands/internal/config"
-	"github.com/daedalus-automaton/hands/internal/session"
+	"github.com/daedalus-garage/hands/internal/config"
+	"github.com/daedalus-garage/hands/internal/session"
 )
 
 // capture runs fn with the process's stdout and stderr redirected, so the
@@ -51,6 +51,17 @@ func sseDeliverReply(payload string) string {
 func jsonString(s string) string {
 	b, _ := json.Marshal(s)
 	return string(b)
+}
+
+// sseTextReply is the smallest Anthropic stream that settles a turn with
+// prose and no tool call: one text block, its deltas, and the stop — the
+// shape a prose-first seat's round ends on.
+func sseTextReply(text string) string {
+	ev := func(name, data string) string { return "event: " + name + "\ndata: " + data + "\n\n" }
+	return ev("content_block_start", `{"index":0,"content_block":{"type":"text"}}`) +
+		ev("content_block_delta", `{"index":0,"delta":{"type":"text_delta","text":`+jsonString(text)+`}}`) +
+		ev("message_delta", `{"usage":{"output_tokens":5}}`) +
+		ev("message_stop", `{}`)
 }
 
 // e2eHome points HOME at a fresh dir so config and the session store live
@@ -518,9 +529,11 @@ func TestCLIRoundSamplerOnAnthropicRefuses(t *testing.T) {
 }
 
 // The pinned caller contract: --skip-tool-check is a defined flag on the
-// round argv — resume shares the set — so a caller appending it launches
-// past flag parsing and the round runs as today. The flag is parse-only
-// here; the no-tool-call tolerance it names is loop-owned and unchanged.
+// round argv — resume shares the set — so a caller appending it parses
+// and runs wired. This script delivers, so it pins argv acceptance on
+// both verbs plus the flag being inert for tool-calling rounds; the
+// call-free behavior it names is pinned end-to-end by
+// TestCLIRoundSkipToolCheckProseTerminals below.
 func TestCLIRoundSkipToolCheckAccepted(t *testing.T) {
 	e2eHome(t)
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -553,5 +566,106 @@ func TestCLIRoundSkipToolCheckAccepted(t *testing.T) {
 	}
 	if !strings.Contains(stdout, `"summary"`) {
 		t.Errorf("resume stdout %q lost the delivery payload", stdout)
+	}
+}
+
+// The flag rides the argv through cmdRound into the loop (§4, §2.6): a
+// round run with --skip-tool-check ends on its first call-free turn —
+// failed, class no-delivery, naming the flag, exit 1 via the viewer —
+// and its store rows stay clean of the tolerance's nudge. The same leg
+// runs again through resume over the failed round's session, so the
+// wired field is witnessed on both verbs that share cmdRound. The
+// default round without the flag still earns the reminder instead (the
+// neighbor assertion keeps the pair honest).
+func TestCLIRoundSkipToolCheckProseTerminals(t *testing.T) {
+	e2eHome(t)
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "text/event-stream")
+		io.WriteString(w, sseTextReply("the answer, in prose"))
+	}))
+	defer srv.Close()
+	writeE2EConfig(t, srv.URL)
+
+	_, stderr, err := capture(t, func() error {
+		return run([]string{"round", "--skip-tool-check", "answer in prose"})
+	})
+	if err == nil {
+		t.Fatal("a flagged prose round exited clean, want the declared failure")
+	}
+	// loop.Run's error rides the reason verbatim (hands: <reason>: …); the
+	// class no-delivery rides the failed event and is pinned in the loop
+	// tests.
+	for _, want := range []string{"prose-terminal", "skip-tool-check"} {
+		if !strings.Contains(err.Error(), want) {
+			t.Errorf("failure %q does not name %q", err.Error(), want)
+		}
+	}
+	if strings.Contains(stderr, "made no tool call") {
+		t.Errorf("stderr %q echoed the nudge a flagged round must never produce", stderr)
+	}
+
+	rows := storedSessions(t)
+	if len(rows) != 1 {
+		t.Fatalf("%d sessions stored, want 1", len(rows))
+	}
+	stdout, _, err := capture(t, func() error { return run([]string{"export", rows[0].UUID}) })
+	if err != nil {
+		t.Fatalf("hands export: %v", err)
+	}
+	if !strings.Contains(stdout, "the answer, in prose") {
+		t.Errorf("export %q lost the stranded prose — it crossed as text and must persist", stdout)
+	}
+	if strings.Contains(stdout, "made no tool call") {
+		t.Errorf("export %q carries the nudge row a flagged round must never record", stdout)
+	}
+
+	// The same leg through resume — the other verb sharing cmdRound: the
+	// failed round's session (no dangling calls, so no repair rows)
+	// resumes with the flag and prose-terminals on its own first
+	// call-free turn, leaving the nudge out of the rows again.
+	stdout, _, err = capture(t, func() error {
+		return run([]string{"resume", rows[0].UUID, "--skip-tool-check", "go on, in prose"})
+	})
+	if err == nil {
+		t.Fatal("a flagged prose resume exited clean, want the declared failure")
+	}
+	for _, want := range []string{"prose-terminal", "skip-tool-check"} {
+		if !strings.Contains(err.Error(), want) {
+			t.Errorf("resume failure %q does not name %q", err.Error(), want)
+		}
+	}
+	stdout, _, err = capture(t, func() error { return run([]string{"export", rows[0].UUID}) })
+	if err != nil {
+		t.Fatalf("hands export: %v", err)
+	}
+	if strings.Contains(stdout, "made no tool call") {
+		t.Errorf("post-resume export %q carries the nudge row a flagged resume must never record", stdout)
+	}
+
+	// The unflagged neighbor: the same wire, no flag — the tolerance's
+	// reminder is recorded instead, before the round hits its wire script
+	// end (this server answers every turn with prose).
+	e2eHome(t)
+	srv2 := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "text/event-stream")
+		io.WriteString(w, sseTextReply("prose again"))
+	}))
+	defer srv2.Close()
+	writeE2EConfig(t, srv2.URL)
+
+	_, _, err = capture(t, func() error { return run([]string{"round", "answer in prose"}) })
+	if err == nil || !strings.Contains(err.Error(), "no tool call in 2 consecutive turns") {
+		t.Fatalf("unflagged round: err %v, want the tolerance's 2-strike terminal", err)
+	}
+	neighRows := storedSessions(t)
+	if len(neighRows) != 1 {
+		t.Fatalf("neighbor run stored %d sessions, want 1 (the fresh e2eHome discarded the first)", len(neighRows))
+	}
+	stdout, _, err = capture(t, func() error { return run([]string{"export", neighRows[0].UUID}) })
+	if err != nil {
+		t.Fatalf("hands export: %v", err)
+	}
+	if !strings.Contains(stdout, "made no tool call") {
+		t.Errorf("unflagged export %q lacks the tolerance reminder row", stdout)
 	}
 }

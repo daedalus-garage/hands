@@ -20,10 +20,10 @@ import (
 	"strings"
 	"time"
 
-	hctx "github.com/daedalus-automaton/hands/internal/context"
-	"github.com/daedalus-automaton/hands/internal/provider"
-	"github.com/daedalus-automaton/hands/internal/tools"
-	"github.com/daedalus-automaton/hands/protocol"
+	hctx "github.com/daedalus-garage/hands/internal/context"
+	"github.com/daedalus-garage/hands/internal/provider"
+	"github.com/daedalus-garage/hands/internal/tools"
+	"github.com/daedalus-garage/hands/protocol"
 )
 
 // Tuning constants: the loop's policy numbers, declared once.
@@ -155,6 +155,10 @@ type runner struct {
 	pendingWarn  string
 	deliveryUsed bool // the free retry on a refused delivery (§2.6) is spent
 	deliverName  string
+
+	// skipToolCheck is the round's opt-out of the no-tool-call
+	// tolerance: the first call-free turn is prose-terminal.
+	skipToolCheck bool
 }
 
 // newRunner validates the request, assembles the system prompt, resolves
@@ -183,18 +187,19 @@ func newRunner(ctx context.Context, p provider.Provider, store Store, set *tools
 		offered = slices.Concat(set.Tools, extra)
 	}
 	r := &runner{
-		ctx:         ctx,
-		p:           p,
-		store:       store,
-		set:         set,
-		req:         req,
-		knobs:       knobs,
-		emit:        emit,
-		offered:     offered,
-		sys:         sys,
-		budget:      newTracker(req.Budget, knobs.WarnFrac),
-		padMsg:      -1,
-		deliverName: determineDeliverName(set),
+		ctx:           ctx,
+		p:             p,
+		store:         store,
+		set:           set,
+		req:           req,
+		knobs:         knobs,
+		emit:          emit,
+		offered:       offered,
+		sys:           sys,
+		budget:        newTracker(req.Budget, knobs.WarnFrac),
+		skipToolCheck: req.SkipToolCheck,
+		padMsg:        -1,
+		deliverName:   determineDeliverName(set),
 	}
 	r.window, r.defOut = p.Window()
 	// The compaction threshold resolves here once (§5.2): >=1 is the off

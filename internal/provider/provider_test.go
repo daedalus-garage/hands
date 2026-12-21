@@ -11,8 +11,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/daedalus-automaton/hands/internal/config"
-	"github.com/daedalus-automaton/hands/protocol"
+	"github.com/daedalus-garage/hands/internal/config"
+	"github.com/daedalus-garage/hands/protocol"
 )
 
 // New validates the knobs it re-checks per request (§4): a model and a

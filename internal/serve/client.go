@@ -13,8 +13,8 @@ import (
 	"time"
 
 	"github.com/coder/websocket"
-	"github.com/daedalus-automaton/hands/internal/logging"
-	"github.com/daedalus-automaton/hands/protocol"
+	"github.com/daedalus-garage/hands/internal/logging"
+	"github.com/daedalus-garage/hands/protocol"
 )
 
 // Tuning constants: the transport's policy numbers, declared once.

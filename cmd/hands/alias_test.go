@@ -10,7 +10,7 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/daedalus-automaton/hands/internal/session"
+	"github.com/daedalus-garage/hands/internal/session"
 )
 
 // Session aliasing over the CLI: `-a` names a fresh round's session, and

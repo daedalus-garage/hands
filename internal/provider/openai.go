@@ -11,7 +11,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/daedalus-automaton/hands/protocol"
+	"github.com/daedalus-garage/hands/protocol"
 )
 
 // openaiWire is the OpenAI-compatible /chat/completions face (§2.1, D12).

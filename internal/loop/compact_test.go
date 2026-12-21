@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/daedalus-automaton/hands/internal/provider"
-	"github.com/daedalus-automaton/hands/protocol"
+	"github.com/daedalus-garage/hands/internal/provider"
+	"github.com/daedalus-garage/hands/protocol"
 )
 
 // Auto-compaction (§5.2), exercised end to end against the scripted

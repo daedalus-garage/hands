@@ -1,4 +1,4 @@
-module github.com/daedalus-automaton/hands
+module github.com/daedalus-garage/hands
 
 go 1.27.2
 

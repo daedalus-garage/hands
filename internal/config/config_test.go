@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/daedalus-automaton/hands/internal/config"
+	"github.com/daedalus-garage/hands/internal/config"
 )
 
 // writeConfig writes content to a config.yaml in a fresh temp dir and

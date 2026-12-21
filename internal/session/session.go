@@ -22,7 +22,7 @@ import (
 
 	_ "modernc.org/sqlite" // registers the pure-Go "sqlite" driver (D3)
 
-	"github.com/daedalus-automaton/hands/protocol"
+	"github.com/daedalus-garage/hands/protocol"
 )
 
 // DefaultPath is the store's fixed home (§2.2, D3).

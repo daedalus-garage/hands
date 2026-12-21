@@ -49,13 +49,13 @@ import (
 	"sync"
 	"time"
 
-	hctx "github.com/daedalus-automaton/hands/internal/context"
-	"github.com/daedalus-automaton/hands/internal/logging"
-	"github.com/daedalus-automaton/hands/internal/loop"
-	"github.com/daedalus-automaton/hands/internal/provider"
-	"github.com/daedalus-automaton/hands/internal/session"
-	"github.com/daedalus-automaton/hands/internal/tools"
-	"github.com/daedalus-automaton/hands/protocol"
+	hctx "github.com/daedalus-garage/hands/internal/context"
+	"github.com/daedalus-garage/hands/internal/logging"
+	"github.com/daedalus-garage/hands/internal/loop"
+	"github.com/daedalus-garage/hands/internal/provider"
+	"github.com/daedalus-garage/hands/internal/session"
+	"github.com/daedalus-garage/hands/internal/tools"
+	"github.com/daedalus-garage/hands/protocol"
 )
 
 // SocketPath is the serve socket's fixed home (§5.1, R9).

@@ -19,9 +19,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/daedalus-automaton/hands/internal/config"
-	"github.com/daedalus-automaton/hands/internal/logging"
-"github.com/daedalus-automaton/hands/protocol"
+	"github.com/daedalus-garage/hands/internal/config"
+	"github.com/daedalus-garage/hands/internal/logging"
+"github.com/daedalus-garage/hands/protocol"
 )
 
 // Version is the hands self-identifier sent as User-Agent on every provider request.
@@ -33,7 +33,7 @@ var Version = "dev"
 // appReferer identifies the app on openrouter.ai, appTitle is its
 // displayed title, appCategories assigns the marketplace categories.
 const (
-	appReferer    = "https://github.com/daedalus-automaton/hands"
+	appReferer    = "https://github.com/daedalus-garage/hands"
 	appTitle      = "hands"
 	appCategories = "coding-agent"
 )

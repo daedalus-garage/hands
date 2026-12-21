@@ -9,7 +9,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/daedalus-automaton/hands/protocol"
+	"github.com/daedalus-garage/hands/protocol"
 )
 
 // MaxResponseBytes is the exported response ceiling (§2.1): every body —

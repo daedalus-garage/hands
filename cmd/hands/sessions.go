@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/daedalus-automaton/hands/internal/session"
+	"github.com/daedalus-garage/hands/internal/session"
 )
 
 // cmdSessions lists the store's sessions, newest first (§2.2: UUIDv7 keys

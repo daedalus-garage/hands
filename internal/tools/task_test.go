@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/daedalus-automaton/hands/internal/tools"
+	"github.com/daedalus-garage/hands/internal/tools"
 )
 
 // The task tool (spec 002, §6 step 2): the parent's one door to a child
